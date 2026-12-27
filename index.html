@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Little Surprises, Just For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=DM+Sans:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 100 70">
+    <path d="M50 10Q30 30 6 34M50 10Q70 30 94 34M50 10V40" stroke="#55705c" stroke-width="2" fill="none"/>
+    <path d="M40 19l-9-4M35 23l-2 11M25 29l-11-4M20 31l1 10M60 19l9-4M65 23l2 11M75 29l11-4M80 31l-1 10" stroke="#55705c" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#a9445f"><circle cx="46" cy="12" r="4"/><circle cx="55" cy="11" r="4"/><circle cx="50" cy="18" r="4"/></g>
+    <path d="M50 40v5" stroke="#b8944f"/><circle cx="50" cy="56" r="11" fill="#c9798f"/><circle cx="46" cy="52" r="3" fill="#f6dce2"/>
+  </symbol>
+  <symbol id="pine" viewBox="0 0 200 260">
+    <path d="M70 10l35 60H85l40 62h-24l45 68H80v60H60v-60H-6l45-68H15l40-62H35z"/>
+    <path d="M155 90l25 45h-13l28 45h-17l30 48h-48v32h-10v-32h-48l30-48h-17l28-45h-13z"/>
+  </symbol>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg id="lights" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<svg class="pine left" aria-hidden="true"><use href="#pine"/></svg>
+<svg class="pine right" aria-hidden="true"><use href="#pine"/></svg>
+
+<button id="sound" class="round" aria-label="Toggle sound">🔊</button>
+<div id="preview" hidden><span>Preview Mode</span><button id="mode">Use live dates</button><button id="reset">Reset opened</button></div>
+
+<main id="app">
+  <header>
+    <h1 id="hero" class="script"></h1>
+    <div id="dash">
+      <h2 id="title"></h2>
+      <p class="pill" id="status"></p>
+      <p id="sub"></p>
+      <p id="clock"></p>
+      <p class="tiny" id="nye"></p>
+    </div>
+  </header>
+
+  <section class="cabinet">
+    <div class="pediment"><b id="crest"></b><small>ELEVEN DAYS OF FRIENDSHIP</small></div>
+    <div class="body">
+      <div id="grid" inert></div>
+      <div class="door l"><div class="face front"><svg><use href="#sprig"/></svg><i></i><i></i></div><div class="face back"></div></div>
+      <div class="door r"><div class="face front"><svg><use href="#sprig"/></svg><i></i><i></i></div><div class="face back"></div></div>
+    </div>
+    <div class="plinth"></div>
+  </section>
+  <button id="open" class="cta">🎁 OPEN YOUR GIFT</button>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="sheet">
+    <p class="date" id="mDate"></p>
+    <h3 id="mTitle"></h3>
+    <p class="msub" id="mSub"></p>
+    <p class="micro" id="micro"></p>
+    <div id="env">
+      <div class="e-back"></div><div class="e-paper"></div><div class="e-front"></div><div class="e-flap"></div>
+      <button id="seal" aria-label="Break the wax seal">★</button>
+    </div>
+    <button id="break" class="cta">BREAK THE SEAL</button>
+    <article id="letter" hidden></article>
+    <button id="close" class="ghost">CLOSE THE DRAWER</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
